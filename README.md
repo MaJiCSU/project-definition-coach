@@ -64,3 +64,7 @@ Tests: `pip install pytest`, then `python -m pytest tests`.
 | Context (Where) | `environment` |
 | Uncertainty (What if) | `uncertainties` |
 | (experiment budget) | `execution` (budget, batch size, initial design, noise) |
+
+## Licence
+
+[MIT](LICENSE)
