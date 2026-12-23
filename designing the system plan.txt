@@ -1,0 +1,37 @@
+The Objective (The "What"):
+
+Targets: Quantifiable goals (Value, Direction, Thresholds).
+Constraints: "Hard No's" (e.g., "Budget must not exceed $X," "Latency must never exceed $Y").
+
+
+The Levers (The "How"):
+
+Parameters: The variables we have control over (Units, Bounds).
+Observables: The sensors/data points we will use to know if we are winning.
+
+
+The Context (The "Where"):
+
+Environment: The assumptions about the world (e.g., "Assuming interest rates remain at 5%").
+
+
+The Uncertainty (The "What if"):
+
+Risk Parameters: What variables are we not in control of?
+
+
+The Intent (The "Why"):
+
+The Semantic Layer: A natural language description of the spirit of the goal (to guard against Goodhart's Law).
+
+
+
+
+Vague Query
+$\rightarrow$ LLM Extraction
+$\rightarrow$ Schema Filling
+$\rightarrow$ Logical Validation
+$\rightarrow$ User Confirmation
+$\rightarrow$ Structured JSON (The "Single Source of Truth")
+$\rightarrow$ Execution Agent.
+

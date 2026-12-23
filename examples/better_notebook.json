@@ -1,0 +1,672 @@
+{
+  "schema_version": "0.1.0",
+  "name": "Better notebook",
+  "description": "Worked example (product design): an everyday A5 notebook, improved by building and testing prototypes.",
+  "created": "2026-12-23T09:18:51+00:00",
+  "modified": "2026-12-23T09:18:51+00:00",
+  "intent": {
+    "objective": "Design an A5 notebook that lies flat when open, can be written on both sides of every page, feels good to write in, and is light enough to carry every day",
+    "impact": "People who think on paper keep the habit, because the notebook never gets in their way",
+    "stakeholders": [
+      "people who write daily",
+      "left-handed writers",
+      "bookbinder",
+      "shops"
+    ],
+    "success_looks_like": "People reach the last page and buy the same one again",
+    "anti_goals": [
+      "A loose spine lies perfectly flat, then sheds its pages",
+      "Paper so thick that nothing shows, in a book too heavy to carry",
+      "Hard, slick paper feels lovely for one page, but the ink stays wet and smears",
+      "The panel loved it but people stopped using it after a week"
+    ],
+    "history": [
+      {
+        "timestamp": "2026-12-23T09:18:51+00:00",
+        "part": "objective",
+        "statement": "Design a better notebook",
+        "source": "edit"
+      },
+      {
+        "timestamp": "2026-12-23T09:18:51+00:00",
+        "part": "impact",
+        "statement": "People who think on paper keep the habit, because the notebook never gets in their way",
+        "source": "ladder"
+      },
+      {
+        "timestamp": "2026-12-23T09:18:51+00:00",
+        "part": "objective",
+        "statement": "Design an A5 notebook that lies flat when open, can be written on both sides of every page, feels good to write in, and is light enough to carry every day",
+        "source": "ladder"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "name": "lay_flat_gap",
+      "unit": "mm",
+      "description": "How high the open pages rise from the table when nobody holds them, middle of the book",
+      "measured_by": "gap_photo",
+      "direction": "minimize",
+      "target_value": null,
+      "threshold": 8.0,
+      "value": 25.0,
+      "weight": 1.0
+    },
+    {
+      "name": "show_through",
+      "unit": "%",
+      "description": "Darkness of a line seen from the back of the page, compared with the front",
+      "measured_by": "two_sided_scan",
+      "direction": "minimize",
+      "target_value": null,
+      "threshold": 10.0,
+      "value": 18.0,
+      "weight": 1.0
+    },
+    {
+      "name": "writing_comfort",
+      "unit": "score 1-10",
+      "description": "Average rating after writing a full page, book open on a desk",
+      "measured_by": "writing_panel",
+      "direction": "maximize",
+      "target_value": null,
+      "threshold": 7.0,
+      "value": 6.0,
+      "weight": 1.0
+    }
+  ],
+  "constraints": [
+    {
+      "name": "total_thickness",
+      "unit": "mm",
+      "description": "Thickness of the closed notebook",
+      "measured_by": "Calliper",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 18.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "Has to slip into a bag pocket"
+    },
+    {
+      "name": "page_pull_strength",
+      "unit": "N/cm",
+      "description": "Force needed to pull out a page, per cm of page height",
+      "measured_by": "Page-pull test on three pages per book",
+      "applies_to": "outcome",
+      "lower_bound": 5.0,
+      "upper_bound": null,
+      "expression": null,
+      "hard": true,
+      "rationale": "Losing a page is worse than a page that won't stay flat"
+    },
+    {
+      "name": "notebook_weight",
+      "unit": "g",
+      "description": "Weight of the finished notebook",
+      "measured_by": "Kitchen scale",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 350.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "A notebook left at home doesn't get used"
+    },
+    {
+      "name": "ink_dry_time",
+      "unit": "s",
+      "description": "Time until a line no longer smears, worst of the three reference pens",
+      "measured_by": "Finger-wipe test",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 10.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "Left-handed writers touch the line almost at once"
+    },
+    {
+      "name": "unit_cost",
+      "unit": "USD",
+      "description": "Materials and binding per notebook, at 1000 copies",
+      "measured_by": "Quote from the bookbinder",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 4.5,
+      "expression": null,
+      "hard": true,
+      "rationale": "Leaves room for an ordinary shop price"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "paper_weight",
+      "unit": "g/m2",
+      "description": "Weight of the inside paper",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        70.0,
+        120.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 80.0
+    },
+    {
+      "name": "sheet_count",
+      "unit": "sheets",
+      "description": "Number of sheets (two pages each)",
+      "measured_by": null,
+      "kind": "integer",
+      "bounds": [
+        48.0,
+        120.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 96.0
+    },
+    {
+      "name": "binding",
+      "unit": null,
+      "description": "How the pages are held together",
+      "measured_by": null,
+      "kind": "categorical",
+      "bounds": null,
+      "choices": [
+        "thread_sewn",
+        "glued",
+        "wire"
+      ],
+      "log_scale": false,
+      "value": null
+    },
+    {
+      "name": "cover_thickness",
+      "unit": "mm",
+      "description": "Thickness of the cover board",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        0.5,
+        2.5
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 1.5
+    },
+    {
+      "name": "paper_sizing",
+      "unit": null,
+      "description": "How strongly the paper is treated to resist ink soaking in",
+      "measured_by": null,
+      "kind": "ordinal",
+      "bounds": null,
+      "choices": [
+        "light",
+        "medium",
+        "hard"
+      ],
+      "log_scale": false,
+      "value": null
+    },
+    {
+      "name": "line_spacing",
+      "unit": "mm",
+      "description": "Distance between the ruled lines",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        5.0,
+        8.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 7.0
+    }
+  ],
+  "observables": [
+    {
+      "name": "gap_photo",
+      "unit": "mm",
+      "description": "Side-on photo beside a ruler, book open at the middle for one minute",
+      "measured_by": null,
+      "noise_std": 1.5,
+      "cost_per_measurement": "2 minutes",
+      "latency": "Immediate"
+    },
+    {
+      "name": "two_sided_scan",
+      "unit": "%",
+      "description": "Scan the front and back of a page with lines from the three reference pens",
+      "measured_by": null,
+      "noise_std": 1.0,
+      "cost_per_measurement": "5 minutes",
+      "latency": "Same day"
+    },
+    {
+      "name": "writing_panel",
+      "unit": "score 1-10",
+      "description": "12 people each copy one page and rate it without seeing the specification",
+      "measured_by": null,
+      "noise_std": 0.5,
+      "cost_per_measurement": "12 people for 10 minutes",
+      "latency": "1 to 2 days"
+    },
+    {
+      "name": "pages_used_in_four_weeks",
+      "unit": "pages",
+      "description": "Pages filled by 10 people given a finished notebook to live with. The real test of the intent, but too slow to run on every prototype: use it on the best two designs",
+      "measured_by": null,
+      "noise_std": null,
+      "cost_per_measurement": "10 notebooks",
+      "latency": "4 weeks"
+    }
+  ],
+  "environment": [
+    {
+      "name": "test_setting",
+      "unit": null,
+      "description": null,
+      "measured_by": null,
+      "statement": "At a desk, indoors, at normal room humidity",
+      "value": null,
+      "check": "Ask the four-week testers where they actually wrote"
+    },
+    {
+      "name": "page_size",
+      "unit": null,
+      "description": "Page size",
+      "measured_by": null,
+      "statement": "The notebook is A5 (148 x 210 mm)",
+      "value": null,
+      "check": "Fixed by us; revisit only if the panel complains about page size"
+    },
+    {
+      "name": "reference_pens",
+      "unit": null,
+      "description": null,
+      "measured_by": null,
+      "statement": "The same three pens (ballpoint, gel, fountain) are used for every test",
+      "value": null,
+      "check": "Weigh each pen before and after a 10 m line at the start of every round"
+    }
+  ],
+  "uncertainties": [
+    {
+      "name": "pen_wetness",
+      "unit": "mg/m",
+      "description": "Ink laid down per metre of line. The buyer picks the pen, not us",
+      "measured_by": "Weigh the pen before and after a 10 m line",
+      "expected_range": [
+        0.5,
+        5.0
+      ],
+      "distribution": null,
+      "observable_at_evaluation": true,
+      "impact": "Wet pens raise show_through and ink_dry_time",
+      "mitigation": "Test every prototype with a ballpoint, a gel pen and a fountain pen; use the worst result"
+    },
+    {
+      "name": "panel_taste",
+      "unit": null,
+      "description": "Who happens to be on the writing panel, including how many are left-handed",
+      "measured_by": null,
+      "expected_range": null,
+      "distribution": null,
+      "observable_at_evaluation": false,
+      "impact": "Shifts writing_comfort by more than small design changes do",
+      "mitigation": "Keep the same 12 people, at least two of them left-handed, and include the starting notebook in every round"
+    }
+  ],
+  "execution": {
+    "evaluation_budget": 48,
+    "batch_size": 6,
+    "initial_design_size": 12,
+    "cost_per_evaluation": "About 15 USD in materials and 2 hours of binding",
+    "time_per_evaluation": "2 weeks per round of 6 prototypes: one to make them, one to test them",
+    "noise_level": "medium",
+    "existing_data": "None yet. Start by measuring three shop-bought notebooks with the same tests"
+  },
+  "refinements": [
+    {
+      "framework": "Intent ladder (wider / narrower)",
+      "focus": "both",
+      "timestamp": "2026-12-23T09:18:51+00:00",
+      "qa": [
+        {
+          "question": "The goal as you'd describe it today",
+          "answer": "Design a better notebook"
+        },
+        {
+          "question": "Which way?",
+          "answer": "both"
+        },
+        {
+          "question": "Why does \"Design a better notebook\" matter? (blank to stop)",
+          "answer": "Many notebooks are abandoned half empty"
+        },
+        {
+          "question": "What would that make possible? (blank to stop)",
+          "answer": "People would keep their notes in one place and find them again"
+        },
+        {
+          "question": "Who benefits from that, and how? (blank to stop)",
+          "answer": "Students, engineers, designers: anyone who thinks better with a pen in hand"
+        },
+        {
+          "question": "Write the IMPACT in one sentence: the difference this makes, and for whom",
+          "answer": "People who think on paper keep the habit, because the notebook never gets in their way"
+        },
+        {
+          "question": "Why is \"Design a better notebook\" the thing to aim at, rather than something else? (blank to skip)",
+          "answer": "People blame themselves for giving up, but small annoyances add up: the book springs shut, the ink shows through, it is too heavy to bring along"
+        },
+        {
+          "question": "What is actually stopping it today? (blank to skip)",
+          "answer": "The fixes pull against each other. Thicker paper hides ink but makes the book heavy and stiff to open; a looser spine opens flat but sheds pages"
+        },
+        {
+          "question": "What would have to change to remove that obstacle? (blank to skip)",
+          "answer": "Choose the paper, the page count and the binding together, not one at a time"
+        },
+        {
+          "question": "How would you know it had been achieved? What would you measure? (blank to skip)",
+          "answer": "How flat it lies, how much ink shows on the back of a page, and how people rate writing in it"
+        },
+        {
+          "question": "Write the OBJECTIVE in one sentence: what exactly must be achieved",
+          "answer": "Design an A5 notebook that lies flat when open, can be written on both sides of every page, feels good to write in, and is light enough to carry every day"
+        },
+        {
+          "question": "List any you can see in your answers",
+          "answer": "Lay-flat gap; Show-through; Writing comfort; Paper weight; Sheet count; Binding; Cover thickness"
+        },
+        {
+          "question": "Where does 'Lay-flat gap' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Show-through' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Writing comfort' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Paper weight' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Sheet count' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Binding' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Cover thickness' belong?",
+          "answer": "parameters"
+        }
+      ],
+      "actions": [
+        "set intent.impact",
+        "set intent.objective",
+        "added targets: lay_flat_gap",
+        "added targets: show_through",
+        "added targets: writing_comfort",
+        "added parameters: paper_weight",
+        "added parameters: sheet_count",
+        "added parameters: binding",
+        "added parameters: cover_thickness"
+      ],
+      "summary": "objective: Design an A5 notebook that lies flat when open, can be written on both sides of every page, feels good to write in, and is light enough to carry every day | impact: People who think on paper keep the habit, because the notebook never gets in their way"
+    },
+    {
+      "framework": "Who / What / Where / When / Why / How",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:51+00:00",
+      "qa": [
+        {
+          "question": "WHO cares about the result, runs the experiments, or is affected? (comma separated)",
+          "answer": "people who write daily, left-handed writers, bookbinder, shops"
+        },
+        {
+          "question": "WHAT will be different, concretely, when this succeeds?",
+          "answer": "People reach the last page and buy the same one again"
+        },
+        {
+          "question": "WHERE will experiments run, and under what conditions? (blank to skip)",
+          "answer": "At a desk, indoors, at normal room humidity"
+        },
+        {
+          "question": "Record a condition from that as an environment assumption?",
+          "answer": "yes"
+        },
+        {
+          "question": "WHEN is the result needed?",
+          "answer": "Final design in 20 weeks: 16 for eight rounds of prototypes, then 4 of everyday use"
+        },
+        {
+          "question": "How long does one experiment take?",
+          "answer": "2 weeks per round of 6 prototypes: one to make them, one to test them"
+        },
+        {
+          "question": "HOW will 'lay_flat_gap' be measured? (sensor, procedure...)",
+          "answer": "Ruler and phone photo"
+        },
+        {
+          "question": "Add 'Ruler and phone photo' as an observable?",
+          "answer": "yes"
+        },
+        {
+          "question": "HOW will 'show_through' be measured? (sensor, procedure...)",
+          "answer": "Scan of both sides"
+        },
+        {
+          "question": "Add 'Scan of both sides' as an observable?",
+          "answer": "yes"
+        },
+        {
+          "question": "HOW will 'writing_comfort' be measured? (sensor, procedure...)",
+          "answer": "Writing panel"
+        },
+        {
+          "question": "Add 'Writing panel' as an observable?",
+          "answer": "yes"
+        },
+        {
+          "question": "WHY does this matter, and to whom? (the impact, in one line)",
+          "answer": "People who think on paper keep the habit, because the notebook never gets in their way"
+        }
+      ],
+      "actions": [
+        "added stakeholders: ['people who write daily', 'left-handed writers', 'bookbinder', 'shops']",
+        "set success_looks_like",
+        "added environment: test_setting",
+        "noted deadline",
+        "set execution.time_per_evaluation",
+        "set lay_flat_gap.measured_by = Ruler and phone photo",
+        "added observables: gap_photo",
+        "set show_through.measured_by = Scan of both sides",
+        "added observables: two_sided_scan",
+        "set writing_comfort.measured_by = Writing panel",
+        "added observables: writing_panel"
+      ],
+      "summary": null
+    },
+    {
+      "framework": "MECE review",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:51+00:00",
+      "qa": [
+        {
+          "question": "Mutually exclusive? Name parameters that overlap or are tightly coupled (blank if none)",
+          "answer": "Paper weight and sheet count together set the weight of the book. It is their product, so it can't be a linear parameter constraint; limit the finished book's weight instead"
+        },
+        {
+          "question": "Add a parameter constraint now?",
+          "answer": "no"
+        },
+        {
+          "question": "Collectively exhaustive? What else influences the outcome that isn't listed?",
+          "answer": "Paper sizing; Line spacing; Page size"
+        },
+        {
+          "question": "Where does 'Paper sizing' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Line spacing' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Page size' belong?",
+          "answer": "environment"
+        },
+        {
+          "question": "Do any targets measure the same thing? Could one become a constraint? (blank if none)",
+          "answer": "Show-through also affects comfort, but people notice it only after turning the page, so keep both"
+        },
+        {
+          "question": "What outcomes do stakeholders care about that aren't a target or constraint yet?",
+          "answer": "Total thickness"
+        },
+        {
+          "question": "Where does 'Total thickness' belong?",
+          "answer": "constraints"
+        }
+      ],
+      "actions": [
+        "added parameters: paper_sizing",
+        "added parameters: line_spacing",
+        "added environment: page_size",
+        "added constraints: total_thickness"
+      ],
+      "summary": null
+    },
+    {
+      "framework": "Goodhart / gaming check",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:51+00:00",
+      "qa": [
+        {
+          "question": "How could 'lay_flat_gap' be pushed down while the real intent is betrayed? (blank: no idea)",
+          "answer": "A loose spine lies perfectly flat, then sheds its pages"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        },
+        {
+          "question": "How could 'show_through' be pushed down while the real intent is betrayed? (blank: no idea)",
+          "answer": "Paper so thick that nothing shows, in a book too heavy to carry"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        },
+        {
+          "question": "How could 'writing_comfort' be pushed up while the real intent is betrayed? (blank: no idea)",
+          "answer": "Hard, slick paper feels lovely for one page, but the ink stays wet and smears"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        }
+      ],
+      "actions": [
+        "added anti-goal: A loose spine lies perfectly flat, then sheds its pages",
+        "added constraints: page_pull_strength",
+        "added anti-goal: Paper so thick that nothing shows, in a book too heavy to carry",
+        "added constraints: notebook_weight",
+        "added anti-goal: Hard, slick paper feels lovely for one page, but the ink stays wet and smears",
+        "added constraints: ink_dry_time"
+      ],
+      "summary": null
+    },
+    {
+      "framework": "Pre-mortem",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:51+00:00",
+      "qa": [
+        {
+          "question": "Imagine six months on: the optimisation hit every number, yet the project is judged a failure. What went wrong?",
+          "answer": "The panel loved it but people stopped using it after a week; It cost too much to make; Buyers used wetter pens than the ones we tested"
+        },
+        {
+          "question": "Where does 'The panel loved it but people stopped using it after a week' belong?",
+          "answer": "anti_goal"
+        },
+        {
+          "question": "Where does 'It cost too much to make' belong?",
+          "answer": "constraints"
+        },
+        {
+          "question": "Where does 'Buyers used wetter pens than the ones we tested' belong?",
+          "answer": "uncertainties"
+        }
+      ],
+      "actions": [
+        "added anti-goal: The panel loved it but people stopped using it after a week",
+        "added constraints: unit_cost",
+        "added uncertainties: pen_wetness"
+      ],
+      "summary": "3 failure modes considered"
+    },
+    {
+      "framework": "SMART targets",
+      "focus": "show_through",
+      "timestamp": "2026-12-23T09:18:51+00:00",
+      "qa": [
+        {
+          "question": "Which item?",
+          "answer": "show_through"
+        },
+        {
+          "question": "Specific: what exactly is 'show_through' and under which conditions is it measured?",
+          "answer": "Darkness of the line seen from the back, as a percentage of the front, on a page written with the three reference pens"
+        },
+        {
+          "question": "Measurable: how is it measured (currently: 'two_sided_scan') and how precisely?",
+          "answer": "Two-sided scan, repeatable to about 1 percentage point"
+        },
+        {
+          "question": "Achievable: what would be a realistic value, compared with today ('18.0')?",
+          "answer": "10% is acceptable, 5% would be excellent. The notebook we started from has 18%"
+        },
+        {
+          "question": "Relevant: how does 'show_through' serve the objective and impact?",
+          "answer": "If ink shows through, people use only one side: half the notebook is wasted"
+        },
+        {
+          "question": "Time-bound: by when, or within how many experiments, should it be reached?",
+          "answer": "Below 10% by the third round of prototypes"
+        }
+      ],
+      "actions": [],
+      "summary": null
+    }
+  ],
+  "notes": [
+    "Deadline: Final design in 20 weeks: 16 for eight rounds of prototypes, then 4 of everyday use",
+    "Worked example. Baselines, limits, noise and costs are illustrative, not measured data: replace them before using this for real work.",
+    "The 5 N/cm page-pull limit is the bottom of one equipment maker's 'satisfactory' range (Mecmesin). ISO 19594 describes a page-pull method for perfect-bound (glued) books.",
+    "See better_pen_ink.json: there the ink is the lever and the paper is the risk. Here it is the other way round."
+  ]
+}

@@ -1,0 +1,17 @@
+# Your own project files stay private: only the demo and examples/ are shared
+/*.json
+!/drone_demo.json
+
+# Working notebooks (InPractise contains a real project)
+InPractise.ipynb
+FirstLLMTrys.ipynb
+
+# Python, Jupyter, editors
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.venv/
+.vscode/
+.idea/
+*.tmp

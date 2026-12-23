@@ -1,0 +1,670 @@
+{
+  "schema_version": "0.1.0",
+  "name": "Better pen ink",
+  "description": "Worked example (materials): a gel pen ink that doesn't fade, wash off, bleed or smear.",
+  "created": "2026-12-23T09:18:30+00:00",
+  "modified": "2026-12-23T09:18:30+00:00",
+  "intent": {
+    "objective": "Formulate a water-based blue pigment ink for 0.5 mm gel pens that survives light and soaking, keeps a sharp line on ordinary paper, and does not transfer 10 seconds after writing",
+    "impact": "Handwritten records stay readable for decades, for anyone who relies on them, and left-handed writers stop smearing their own work",
+    "stakeholders": [
+      "people who write by hand",
+      "left-handed writers",
+      "archivists and lab managers",
+      "pen manufacturers"
+    ],
+    "success_looks_like": "You sign a page, put your hand straight on it, spill coffee over it, and it still reads clearly in 30 years",
+    "anti_goals": [
+      "The binder locks onto everything, including itself, so the ink thickens in the refill within months",
+      "The line stays sharp only because hardly any ink comes out, so the writing is pale",
+      "It dries so fast on paper that it also dries in the tip whenever the cap is off"
+    ],
+    "history": [
+      {
+        "timestamp": "2026-12-23T09:18:30+00:00",
+        "part": "objective",
+        "statement": "Make a better pen ink",
+        "source": "edit"
+      },
+      {
+        "timestamp": "2026-12-23T09:18:30+00:00",
+        "part": "impact",
+        "statement": "Handwritten records stay readable for decades, for anyone who relies on them, and left-handed writers stop smearing their own work",
+        "source": "ladder"
+      },
+      {
+        "timestamp": "2026-12-23T09:18:30+00:00",
+        "part": "objective",
+        "statement": "Formulate a water-based blue pigment ink for 0.5 mm gel pens that survives light and soaking, keeps a sharp line on ordinary paper, and does not transfer 10 seconds after writing",
+        "source": "ladder"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "name": "soaked_line_retention",
+      "unit": "%",
+      "description": "Permanence: line darkness left after soaking, worst of water (24 h) and 50% ethanol",
+      "measured_by": "line_scanner",
+      "direction": "maximize",
+      "target_value": null,
+      "threshold": 90.0,
+      "value": 70.0,
+      "weight": 1.0
+    },
+    {
+      "name": "line_spread",
+      "unit": "%",
+      "description": "Bleed: how much wider the dry line is than on non-absorbent film",
+      "measured_by": "line_scanner",
+      "direction": "minimize",
+      "target_value": null,
+      "threshold": 15.0,
+      "value": 30.0,
+      "weight": 1.0
+    },
+    {
+      "name": "ink_transfer",
+      "unit": "optical density",
+      "description": "Transfer: ink picked up by a clean sheet rubbed over the line 10 s after writing",
+      "measured_by": "rub_tester",
+      "direction": "minimize",
+      "target_value": null,
+      "threshold": 0.05,
+      "value": 0.2,
+      "weight": 1.0
+    }
+  ],
+  "constraints": [
+    {
+      "name": "non_water_loading",
+      "unit": "wt%",
+      "description": "Main ingredients other than water",
+      "measured_by": null,
+      "applies_to": "parameter",
+      "lower_bound": null,
+      "upper_bound": 35.0,
+      "expression": "pigment_loading + humectant_loading + penetrant_loading",
+      "hard": true,
+      "rationale": "Above this the ink is too thick to flow through a 0.5 mm tip"
+    },
+    {
+      "name": "particle_size_d90",
+      "unit": "um",
+      "description": "90% of the pigment particles are smaller than this",
+      "measured_by": "Dynamic light scattering",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 0.5,
+      "expression": null,
+      "hard": true,
+      "rationale": "Larger particles settle in the refill and block the tip"
+    },
+    {
+      "name": "restricted_ingredients",
+      "unit": "count",
+      "description": "Ingredients on the restricted list for consumer pens",
+      "measured_by": "Safety data sheet review before mixing",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 0.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "It has to be safe on skin, and for children"
+    },
+    {
+      "name": "colour_change",
+      "unit": "Delta E00",
+      "description": "Fade: colour difference before and after a fixed light exposure",
+      "measured_by": "colour_meter",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 3.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "Was a target; became a limit in the MECE review because the fixed pigment largely decides it"
+    },
+    {
+      "name": "viscosity_change_in_storage",
+      "unit": "%",
+      "description": "Viscosity change after 2 weeks at 50 degC, standing in for shelf life",
+      "measured_by": "Rheometer",
+      "applies_to": "outcome",
+      "lower_bound": -15.0,
+      "upper_bound": 15.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "A pen has to work after a year in a drawer"
+    },
+    {
+      "name": "line_darkness",
+      "unit": "optical density",
+      "description": "Darkness of the dry line",
+      "measured_by": "line_scanner",
+      "applies_to": "outcome",
+      "lower_bound": 0.9,
+      "upper_bound": null,
+      "expression": null,
+      "hard": true,
+      "rationale": "Has to be easy to read and to photocopy"
+    },
+    {
+      "name": "cap_off_time",
+      "unit": "min",
+      "description": "How long the pen can lie uncapped and still write at the first stroke",
+      "measured_by": "Timed restart test",
+      "applies_to": "outcome",
+      "lower_bound": 30.0,
+      "upper_bound": null,
+      "expression": null,
+      "hard": true,
+      "rationale": "People leave pens uncapped while they think"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "pigment_loading",
+      "unit": "wt%",
+      "description": "Blue pigment solids in the ink",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        3.0,
+        12.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 6.0
+    },
+    {
+      "name": "binder_to_pigment_ratio",
+      "unit": "dimensionless",
+      "description": "Mass of binder resin per mass of pigment: what holds the pigment to the paper",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        0.1,
+        1.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 0.3
+    },
+    {
+      "name": "humectant_loading",
+      "unit": "wt%",
+      "description": "Glycerol: keeps the tip from drying out, but slows drying on paper",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        5.0,
+        25.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 15.0
+    },
+    {
+      "name": "penetrant_loading",
+      "unit": "wt%",
+      "description": "Co-solvent that helps the liquid soak into the paper",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        0.0,
+        8.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 2.0
+    },
+    {
+      "name": "thickener_loading",
+      "unit": "wt%",
+      "description": "Xanthan gum: thick at rest so pigment doesn't settle, thin at the rolling ball",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        0.1,
+        0.6
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": 0.4
+    },
+    {
+      "name": "surfactant_loading",
+      "unit": "wt%",
+      "description": "Controls wetting of the ball and the paper",
+      "measured_by": null,
+      "kind": "continuous",
+      "bounds": [
+        0.01,
+        1.0
+      ],
+      "choices": null,
+      "log_scale": true,
+      "value": 0.1
+    }
+  ],
+  "observables": [
+    {
+      "name": "line_scanner",
+      "unit": "%",
+      "description": "Flatbed scan plus image analysis of machine-drawn lines: width and darkness",
+      "measured_by": null,
+      "noise_std": 3.0,
+      "cost_per_measurement": "5 minutes",
+      "latency": "Same day; next day for the soak test"
+    },
+    {
+      "name": "rub_tester",
+      "unit": "optical density",
+      "description": "Weighted white sheet dragged over the line 10 s after writing, then scanned",
+      "measured_by": null,
+      "noise_std": 0.01,
+      "cost_per_measurement": "5 minutes",
+      "latency": "Minutes"
+    },
+    {
+      "name": "colour_meter",
+      "unit": "Delta E00",
+      "description": "Spectrophotometer reading before and after the light cabinet",
+      "measured_by": null,
+      "noise_std": 0.3,
+      "cost_per_measurement": "10 minutes, plus cabinet time",
+      "latency": "About 4 days"
+    }
+  ],
+  "environment": [
+    {
+      "name": "pigment_type",
+      "unit": null,
+      "description": "Pigment type",
+      "measured_by": null,
+      "statement": "One blue phthalocyanine pigment dispersion, from one supplier, is used throughout",
+      "value": null,
+      "check": "Measure particle size and colour of every new delivery"
+    },
+    {
+      "name": "writing_conditions",
+      "unit": null,
+      "description": null,
+      "measured_by": null,
+      "statement": "Lines are drawn by a writing machine at fixed speed, angle and force, not by hand",
+      "value": null,
+      "check": "Have five people write with each of the final inks"
+    },
+    {
+      "name": "pen_hardware",
+      "unit": null,
+      "description": null,
+      "measured_by": null,
+      "statement": "All inks go into the same 0.5 mm refill and tip",
+      "value": null,
+      "check": "Weigh refills before and after a test line to spot a change in ink flow"
+    }
+  ],
+  "uncertainties": [
+    {
+      "name": "paper_absorbency",
+      "unit": "g/m2",
+      "description": "Water picked up by the paper in 60 s (Cobb test). The user picks the paper, not us",
+      "measured_by": "Cobb test on each paper batch",
+      "expected_range": [
+        15.0,
+        60.0
+      ],
+      "distribution": null,
+      "observable_at_evaluation": true,
+      "impact": "Absorbent paper raises line_spread but lowers ink_transfer",
+      "mitigation": "Test every ink on three papers and report the worst result"
+    },
+    {
+      "name": "ambient_humidity",
+      "unit": "%RH",
+      "description": "Humidity in the room during writing and drying",
+      "measured_by": "Room hygrometer",
+      "expected_range": [
+        30.0,
+        70.0
+      ],
+      "distribution": null,
+      "observable_at_evaluation": true,
+      "impact": "Humid air slows drying (ink_transfer); dry air shortens cap_off_time",
+      "mitigation": "Record it for every run; repeat the best inks at both extremes"
+    }
+  ],
+  "execution": {
+    "evaluation_budget": 48,
+    "batch_size": 4,
+    "initial_design_size": 16,
+    "cost_per_evaluation": "About half a day of lab work per ink",
+    "time_per_evaluation": "About 1 week per batch of 4; the light exposure is the slowest step",
+    "noise_level": "medium",
+    "existing_data": "None yet. Start by measuring three shop-bought pens with the same tests"
+  },
+  "refinements": [
+    {
+      "framework": "Intent ladder (wider / narrower)",
+      "focus": "both",
+      "timestamp": "2026-12-23T09:18:30+00:00",
+      "qa": [
+        {
+          "question": "The goal as you'd describe it today",
+          "answer": "Make a better pen ink"
+        },
+        {
+          "question": "Which way?",
+          "answer": "both"
+        },
+        {
+          "question": "Why does \"Make a better pen ink\" matter? (blank to stop)",
+          "answer": "What people write by hand fades, runs when it gets wet, or smears before it dries"
+        },
+        {
+          "question": "What would that make possible? (blank to stop)",
+          "answer": "Notes, labels and signatures that can still be read decades later"
+        },
+        {
+          "question": "Who benefits from that, and how? (blank to stop)",
+          "answer": "Anyone who relies on a handwritten record: lab notebooks, archives, signed documents. Also left-handed writers, whose hand follows the pen"
+        },
+        {
+          "question": "And why does that matter? (blank to stop)",
+          "answer": "A lost record usually can't be recreated"
+        },
+        {
+          "question": "Write the IMPACT in one sentence: the difference this makes, and for whom",
+          "answer": "Handwritten records stay readable for decades, for anyone who relies on them, and left-handed writers stop smearing their own work"
+        },
+        {
+          "question": "Why is \"Make a better pen ink\" the thing to aim at, rather than something else? (blank to skip)",
+          "answer": "The pen and the paper mostly do their job. It is the ink that fades, spreads and smears"
+        },
+        {
+          "question": "What is actually stopping it today? (blank to skip)",
+          "answer": "The fixes fight each other. Ink that soaks in dries fast but spreads along the paper fibres; ink that sits on top stays sharp but smears. Anything that locks it to paper can also block the pen"
+        },
+        {
+          "question": "What would have to change to remove that obstacle? (blank to skip)",
+          "answer": "Use a pigment instead of a dye, then balance how strongly it is bound to the paper against how fast the liquid soaks away"
+        },
+        {
+          "question": "How would you know it had been achieved? What would you measure? (blank to skip)",
+          "answer": "Colour change after light exposure, how much of the line survives soaking, how much wider the line gets, and how much ink rubs off onto another sheet"
+        },
+        {
+          "question": "Write the OBJECTIVE in one sentence: what exactly must be achieved",
+          "answer": "Formulate a water-based blue pigment ink for 0.5 mm gel pens that survives light and soaking, keeps a sharp line on ordinary paper, and does not transfer 10 seconds after writing"
+        },
+        {
+          "question": "List any you can see in your answers",
+          "answer": "Colour change after light; Line left after soaking; Line spread; Ink transfer; Pigment loading; Binder to pigment ratio; Humectant loading; Penetrant loading"
+        },
+        {
+          "question": "Where does 'Colour change after light' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Line left after soaking' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Line spread' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Ink transfer' belong?",
+          "answer": "targets"
+        },
+        {
+          "question": "Where does 'Pigment loading' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Binder to pigment ratio' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Humectant loading' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Penetrant loading' belong?",
+          "answer": "parameters"
+        }
+      ],
+      "actions": [
+        "set intent.impact",
+        "set intent.objective",
+        "added targets: colour_change",
+        "added targets: soaked_line_retention",
+        "added targets: line_spread",
+        "added targets: ink_transfer",
+        "added parameters: pigment_loading",
+        "added parameters: binder_to_pigment_ratio",
+        "added parameters: humectant_loading",
+        "added parameters: penetrant_loading"
+      ],
+      "summary": "objective: Formulate a water-based blue pigment ink for 0.5 mm gel pens that survives light and soaking, keeps a sharp line on ordinary paper, and does not transfer 10 seconds after writing | impact: Handwritten records stay readable for decades, for anyone who relies on them, and left-handed writers stop smearing their own work"
+    },
+    {
+      "framework": "MECE review",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:30+00:00",
+      "qa": [
+        {
+          "question": "Mutually exclusive? Name parameters that overlap or are tightly coupled (blank if none)",
+          "answer": "Pigment, humectant and penetrant all take the place of water, so they can't all be high at once"
+        },
+        {
+          "question": "Add a parameter constraint now?",
+          "answer": "yes"
+        },
+        {
+          "question": "Collectively exhaustive? What else influences the outcome that isn't listed?",
+          "answer": "Thickener loading; Surfactant loading; Paper absorbency; Ambient humidity; Pigment type"
+        },
+        {
+          "question": "Where does 'Thickener loading' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Surfactant loading' belong?",
+          "answer": "parameters"
+        },
+        {
+          "question": "Where does 'Paper absorbency' belong?",
+          "answer": "uncertainties"
+        },
+        {
+          "question": "Where does 'Ambient humidity' belong?",
+          "answer": "uncertainties"
+        },
+        {
+          "question": "Where does 'Pigment type' belong?",
+          "answer": "environment"
+        },
+        {
+          "question": "Do any targets measure the same thing? Could one become a constraint? (blank if none)",
+          "answer": "No overlap, but colour_change should be a limit: it depends mostly on the pigment, which is now fixed, so an ink passes or fails and there is little to trade off"
+        },
+        {
+          "question": "What outcomes do stakeholders care about that aren't a target or constraint yet?",
+          "answer": "Largest particles; Restricted ingredients"
+        },
+        {
+          "question": "Where does 'Largest particles' belong?",
+          "answer": "constraints"
+        },
+        {
+          "question": "Where does 'Restricted ingredients' belong?",
+          "answer": "constraints"
+        }
+      ],
+      "actions": [
+        "added constraints: non_water_loading",
+        "added parameters: thickener_loading",
+        "added parameters: surfactant_loading",
+        "added uncertainties: paper_absorbency",
+        "added uncertainties: ambient_humidity",
+        "added environment: pigment_type",
+        "added constraints: particle_size_d90",
+        "added constraints: restricted_ingredients"
+      ],
+      "summary": null
+    },
+    {
+      "framework": "Goodhart / gaming check",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:30+00:00",
+      "qa": [
+        {
+          "question": "How could 'soaked_line_retention' be pushed up while the real intent is betrayed? (blank: no idea)",
+          "answer": "The binder locks onto everything, including itself, so the ink thickens in the refill within months"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        },
+        {
+          "question": "How could 'line_spread' be pushed down while the real intent is betrayed? (blank: no idea)",
+          "answer": "The line stays sharp only because hardly any ink comes out, so the writing is pale"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        },
+        {
+          "question": "How could 'ink_transfer' be pushed down while the real intent is betrayed? (blank: no idea)",
+          "answer": "It dries so fast on paper that it also dries in the tip whenever the cap is off"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        }
+      ],
+      "actions": [
+        "added anti-goal: The binder locks onto everything, including itself, so the ink thickens in the refill within months",
+        "added constraints: viscosity_change_in_storage",
+        "added anti-goal: The line stays sharp only because hardly any ink comes out, so the writing is pale",
+        "added constraints: line_darkness",
+        "added anti-goal: It dries so fast on paper that it also dries in the tip whenever the cap is off",
+        "added constraints: cap_off_time"
+      ],
+      "summary": null
+    },
+    {
+      "framework": "Bounds & smoothness check",
+      "focus": null,
+      "timestamp": "2026-12-23T09:18:30+00:00",
+      "qa": [
+        {
+          "question": "The bounds of 'pigment_loading' come from",
+          "answer": "range"
+        },
+        {
+          "question": "Where do you expect the best value?",
+          "answer": "inside"
+        },
+        {
+          "question": "Do small changes in it cause small changes in the outcome (smooth)?",
+          "answer": "yes"
+        },
+        {
+          "question": "The bounds of 'binder_to_pigment_ratio' come from",
+          "answer": "guess"
+        },
+        {
+          "question": "What quick test or source could firm these bounds up?",
+          "answer": "Mix four inks at 0.1, 0.4, 0.7 and 1.0 and see which ones write at all"
+        },
+        {
+          "question": "Where do you expect the best value?",
+          "answer": "unknown"
+        },
+        {
+          "question": "Do small changes in it cause small changes in the outcome (smooth)?",
+          "answer": "yes"
+        },
+        {
+          "question": "The bounds of 'humectant_loading' come from",
+          "answer": "range"
+        },
+        {
+          "question": "Where do you expect the best value?",
+          "answer": "inside"
+        },
+        {
+          "question": "Do small changes in it cause small changes in the outcome (smooth)?",
+          "answer": "yes"
+        },
+        {
+          "question": "The bounds of 'penetrant_loading' come from",
+          "answer": "range"
+        },
+        {
+          "question": "Where do you expect the best value?",
+          "answer": "edge"
+        },
+        {
+          "question": "Edit this parameter now?",
+          "answer": "yes"
+        },
+        {
+          "question": "Do small changes in it cause small changes in the outcome (smooth)?",
+          "answer": "yes"
+        },
+        {
+          "question": "The bounds of 'thickener_loading' come from",
+          "answer": "range"
+        },
+        {
+          "question": "Where do you expect the best value?",
+          "answer": "inside"
+        },
+        {
+          "question": "Do small changes in it cause small changes in the outcome (smooth)?",
+          "answer": "no"
+        },
+        {
+          "question": "The bounds of 'surfactant_loading' come from",
+          "answer": "range"
+        },
+        {
+          "question": "Where do you expect the best value?",
+          "answer": "unknown"
+        },
+        {
+          "question": "Do small changes in it cause small changes in the outcome (smooth)?",
+          "answer": "yes"
+        }
+      ],
+      "actions": [
+        "edited parameters: penetrant_loading",
+        "noted: thickener_loading: response may be non-smooth; consider a transform or a less smooth (Matern 1/2) kernel."
+      ],
+      "summary": null
+    }
+  ],
+  "notes": [
+    "thickener_loading: response may be non-smooth; consider a transform or a less smooth (Matern 1/2) kernel.",
+    "Worked example. Baselines, limits, noise and costs are illustrative, not measured data: replace them before using this for real work.",
+    "ISO 27668-2 covers gel pens for documentary use (including erasure and ethanol resistance). Check the full text for its test methods and pass levels before fixing the limits here.",
+    "Starting point for thickener and glycerol (0.4 and 15 wt%): Example 3 of US patent 7497902, a dye-based rollerball ink.",
+    "See better_notebook.json: there the paper is the lever and the pen is the risk. Here it is the other way round."
+  ]
+}

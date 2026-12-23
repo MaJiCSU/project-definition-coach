@@ -1,0 +1,359 @@
+{
+  "schema_version": "0.1.0",
+  "name": "race_drone",
+  "description": "Tune a racing drone kit",
+  "created": "2026-12-14T12:10:39+00:00",
+  "modified": "2026-12-14T12:10:39+00:00",
+  "intent": {
+    "objective": "Design a race drone that holds 50 m/s and lasts a 4 minute heat, without compromising safety or price",
+    "impact": "Kit sales grow because our drones win club races, funding the next product",
+    "stakeholders": [],
+    "success_looks_like": null,
+    "anti_goals": [
+      "Strip the safety margin out of the motors",
+      "Use cheap parts that fail after a week"
+    ],
+    "history": [
+      {
+        "timestamp": "2026-12-14T12:10:39+00:00",
+        "part": "impact",
+        "statement": "Kit sales grow because our drones win club races, funding the next product",
+        "source": "ladder"
+      },
+      {
+        "timestamp": "2026-12-14T12:10:39+00:00",
+        "part": "objective",
+        "statement": "Design a race drone that holds 50 m/s and lasts a 4 minute heat, without compromising safety or price",
+        "source": "ladder"
+      }
+    ]
+  },
+  "targets": [
+    {
+      "name": "speed",
+      "unit": "m/s",
+      "description": null,
+      "measured_by": "radar",
+      "direction": "maximize",
+      "target_value": null,
+      "threshold": 50.0,
+      "value": null,
+      "weight": 1.0
+    },
+    {
+      "name": "flight_time",
+      "unit": "min",
+      "description": "A race heat lasts 4 minutes",
+      "measured_by": "stopwatch",
+      "direction": "maximize",
+      "target_value": null,
+      "threshold": 4.0,
+      "value": null,
+      "weight": 1.0
+    },
+    {
+      "name": "cost",
+      "unit": "USD",
+      "description": null,
+      "measured_by": "bill of materials",
+      "direction": "minimize",
+      "target_value": null,
+      "threshold": 500.0,
+      "value": null,
+      "weight": 1.0
+    }
+  ],
+  "constraints": [
+    {
+      "name": "cost",
+      "unit": "USD",
+      "description": null,
+      "measured_by": "bill of materials",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 500.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "Kit retail price ceiling"
+    },
+    {
+      "name": "motor_temp",
+      "unit": "degC",
+      "description": null,
+      "measured_by": "thermocouple",
+      "applies_to": "outcome",
+      "lower_bound": null,
+      "upper_bound": 80.0,
+      "expression": null,
+      "hard": true,
+      "rationale": "Motors degrade above 80 C"
+    }
+  ],
+  "parameters": [
+    {
+      "name": "battery_capacity",
+      "unit": "mAh",
+      "description": null,
+      "measured_by": "cycle tested",
+      "kind": "continuous",
+      "bounds": [
+        2000.0,
+        5000.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": null
+    },
+    {
+      "name": "motor_kv_rating",
+      "unit": "kv",
+      "description": null,
+      "measured_by": "torque meter",
+      "kind": "continuous",
+      "bounds": [
+        1000.0,
+        3000.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": null
+    },
+    {
+      "name": "propeller_pitch",
+      "unit": "inch",
+      "description": null,
+      "measured_by": "caliper",
+      "kind": "continuous",
+      "bounds": [
+        4.0,
+        6.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": null
+    },
+    {
+      "name": "arm_length",
+      "unit": "mm",
+      "description": null,
+      "measured_by": "ruler",
+      "kind": "continuous",
+      "bounds": [
+        100.0,
+        250.0
+      ],
+      "choices": null,
+      "log_scale": false,
+      "value": null
+    }
+  ],
+  "observables": [
+    {
+      "name": "radar",
+      "unit": "m/s",
+      "description": null,
+      "measured_by": null,
+      "noise_std": 0.5,
+      "cost_per_measurement": null,
+      "latency": null
+    },
+    {
+      "name": "stopwatch",
+      "unit": "min",
+      "description": null,
+      "measured_by": null,
+      "noise_std": 0.05,
+      "cost_per_measurement": null,
+      "latency": null
+    }
+  ],
+  "environment": [
+    {
+      "name": "sea_level",
+      "unit": "m",
+      "description": null,
+      "measured_by": null,
+      "statement": "Races are flown near sea level",
+      "value": 0.0,
+      "check": null
+    }
+  ],
+  "uncertainties": [
+    {
+      "name": "supplier_risk",
+      "unit": null,
+      "description": "Battery supplier discontinues the cell",
+      "measured_by": null,
+      "expected_range": null,
+      "distribution": null,
+      "observable_at_evaluation": false,
+      "impact": "Redesign needed",
+      "mitigation": "Qualify a second supplier"
+    },
+    {
+      "name": "ambient_temp",
+      "unit": "degC",
+      "description": "Races are held in cold weather",
+      "measured_by": "thermometer",
+      "expected_range": [
+        -5.0,
+        30.0
+      ],
+      "distribution": null,
+      "observable_at_evaluation": true,
+      "impact": "Battery capacity drops in the cold",
+      "mitigation": null
+    }
+  ],
+  "execution": {
+    "evaluation_budget": 40,
+    "batch_size": 2,
+    "initial_design_size": null,
+    "cost_per_evaluation": null,
+    "time_per_evaluation": "1 day",
+    "noise_level": "low",
+    "existing_data": null
+  },
+  "refinements": [
+    {
+      "framework": "Intent ladder (wider / narrower)",
+      "focus": "both",
+      "timestamp": "2026-12-14T12:10:39+00:00",
+      "qa": [
+        {
+          "question": "The goal as you'd describe it today",
+          "answer": "Build a fast drone"
+        },
+        {
+          "question": "Which way?",
+          "answer": "both"
+        },
+        {
+          "question": "Why does \"Build a fast drone\" matter? (blank to stop)",
+          "answer": "So it can win races"
+        },
+        {
+          "question": "What would that make possible? (blank to stop)",
+          "answer": "Winning races sells our kits"
+        },
+        {
+          "question": "Who benefits from that, and how? (blank to stop)",
+          "answer": "Kit sales fund the next product"
+        },
+        {
+          "question": "Write the IMPACT in one sentence: the difference this makes, and for whom",
+          "answer": "Kit sales grow because our drones win club races, funding the next product"
+        },
+        {
+          "question": "Why is \"Build a fast drone\" the thing to aim at, rather than something else? (blank to skip)",
+          "answer": "Speed alone loses races if the battery dies before the heat ends"
+        },
+        {
+          "question": "What is actually stopping it today? (blank to skip)",
+          "answer": "Heavy batteries slow the drone; light ones run out"
+        },
+        {
+          "question": "How would you know it had been achieved? What would you measure? (blank to skip)",
+          "answer": "Top speed over 50 m/s and a full 4 minute heat on one charge"
+        },
+        {
+          "question": "Write the OBJECTIVE in one sentence: what exactly must be achieved",
+          "answer": "Design a race drone that holds 50 m/s and lasts a 4 minute heat, without compromising safety or price"
+        },
+        {
+          "question": "List any you can see in your answers",
+          "answer": "flight time"
+        },
+        {
+          "question": "Where does 'flight time' belong?",
+          "answer": "targets"
+        }
+      ],
+      "actions": [
+        "set intent.impact",
+        "set intent.objective",
+        "added targets: flight_time"
+      ],
+      "summary": "objective: Design a race drone that holds 50 m/s and lasts a 4 minute heat, without compromising safety or price | impact: Kit sales grow because our drones win club races, funding the next product"
+    },
+    {
+      "framework": "Goodhart / gaming check",
+      "focus": null,
+      "timestamp": "2026-12-14T12:10:39+00:00",
+      "qa": [
+        {
+          "question": "How could 'speed' be pushed up while the real intent is betrayed? (blank: no idea)",
+          "answer": "Strip the safety margin out of the motors"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "yes"
+        },
+        {
+          "question": "Add a",
+          "answer": "constraints"
+        },
+        {
+          "question": "How could 'cost' be pushed down while the real intent is betrayed? (blank: no idea)",
+          "answer": "Use cheap parts that fail after a week"
+        },
+        {
+          "question": "Add a constraint (or target) that blocks this?",
+          "answer": "no"
+        }
+      ],
+      "actions": [
+        "added anti-goal: Strip the safety margin out of the motors",
+        "added constraints: motor_temp",
+        "added anti-goal: Use cheap parts that fail after a week"
+      ],
+      "summary": null
+    },
+    {
+      "framework": "Pre-mortem",
+      "focus": null,
+      "timestamp": "2026-12-14T12:10:39+00:00",
+      "qa": [
+        {
+          "question": "Imagine six months on: the optimisation hit every number, yet the project is judged a failure. What went wrong?",
+          "answer": "Battery supplier discontinues the cell; Races are held in cold weather"
+        },
+        {
+          "question": "Where does 'Battery supplier discontinues the cell' belong?",
+          "answer": "uncertainties"
+        },
+        {
+          "question": "Where does 'Races are held in cold weather' belong?",
+          "answer": "uncertainties"
+        }
+      ],
+      "actions": [
+        "added uncertainties: supplier_risk",
+        "added uncertainties: ambient_temp"
+      ],
+      "summary": "2 failure modes considered"
+    },
+    {
+      "framework": "Observable quality",
+      "focus": "radar",
+      "timestamp": "2026-12-14T12:10:39+00:00",
+      "qa": [
+        {
+          "question": "Which item?",
+          "answer": "radar"
+        },
+        {
+          "question": "How is 'radar' calibrated, and how often?",
+          "answer": "Against a reference track every month"
+        },
+        {
+          "question": "If you measured the same thing twice, how far apart would 'radar' readings be (m/s)?",
+          "answer": "about 0.5"
+        }
+      ],
+      "actions": [],
+      "summary": null
+    }
+  ],
+  "notes": []
+}

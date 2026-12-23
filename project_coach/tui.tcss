@@ -1,0 +1,60 @@
+/* A terminal has one text size, so weight comes from height, colour and bold. */
+Header { height: 3; background: $primary; color: $text; }
+HeaderTitle { height: 100%; content-align: center middle; }
+
+/* One row high instead of Textual's three. */
+Button { height: 1; min-width: 0; padding: 0; border: none; background: $panel; }
+Button:hover { border: none; }
+Button.-active { border: none; }
+Button.-primary { background: $primary; }
+Button.-error { background: $error; }
+
+#nav { width: 31; height: 100%; border: none; border-right: solid $panel; padding: 1 0; }
+#page { padding: 1 2; }
+#page > * { height: auto; }
+
+.title { text-style: bold; color: $text; background: $primary 40%; padding: 0 1; }
+.dialog > .title { margin-bottom: 1; }
+.lead { color: $text-muted; margin-bottom: 1; }
+.subtitle { text-style: bold; margin-top: 1; }
+.card { height: auto; border: round $primary; padding: 0 1; margin-bottom: 1; }
+.empty { color: $text-muted; text-style: italic; margin: 1 0; }
+.fact { margin-bottom: 1; }
+.issues { margin-top: 1; }
+.buttons { height: auto; margin-top: 1; }
+.buttons Button { margin-right: 1; }
+#page DataTable { height: auto; max-height: 16; }
+.frameworks { height: auto; border: round $panel; }
+.frameworks:focus { border: round $primary; }
+.copy-row { height: auto; margin-top: 1; }
+.copy-row .subtitle { margin: 0 2 0 0; }
+#page .export { height: 14; }
+
+.field { height: auto; margin-bottom: 1; }
+.field-label { text-style: bold; }
+.field Input { width: 1fr; }
+.field TextArea, #question TextArea { height: auto; min-height: 3; max-height: 10; }
+.field RadioSet { layout: horizontal; width: 100%; height: auto; }
+.field RadioSet RadioButton { width: auto; margin-right: 2; }
+.range { height: auto; }
+.range Label { padding: 1 1; }
+.help { color: $text-muted; }
+.error { color: $error; display: none; }
+.has-error > .error { display: block; }
+#form-error, .dialog > .error, #wizard-body > .error { display: block; }
+.form { height: auto; }
+
+FormScreen, Choice, OpenScreen, InfoScreen { align: center middle; }
+.dialog { width: 90%; max-width: 96; height: 90%; border: round $primary; background: $surface; padding: 1 2; }
+.dialog > VerticalScroll { height: 1fr; }
+.dialog.small { height: auto; max-width: 70; }
+OpenScreen .dialog { height: auto; max-height: 90%; }
+#found { height: auto; max-height: 12; margin-bottom: 1; }
+
+#wizard-head { height: auto; padding: 0 2; background: $primary 40%; }
+#wizard-body { padding: 1 2; }
+.past { height: auto; margin-bottom: 1; }
+#question { height: auto; border: round $primary; padding: 0 1; }
+#question .message { color: $text-muted; margin-bottom: 1; }
+#question .prompt { text-style: bold; }
+#question OptionList { height: auto; max-height: 12; }

@@ -1,0 +1,12 @@
+# conda env create -f environment.yml
+name: coach
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.13
+  - pydantic>=2
+  - textual>=8
+  - streamlit>=1.57
+  - ipykernel  # to use the notebooks
+  - pytest     # to run the tests
